@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F5FF;
+  --foreground: #30263D;
+  --primary: #A77BCE;
+  --primary-deep: #7952A3;
+  --lavender-light: #E9DDFB;
+  --lavender-soft: #F0EAF7;
+  --white: #FFFFFF;
+  --heading: #30263D;
+  --body: #756C80;
+  --border: #EAE2F2;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-lavender-light: var(--lavender-light);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: var(--heading);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, [role="button"], summary, select, label {
+    cursor: none;
+  }
+  input, textarea {
+    cursor: text;
+  }
 }
